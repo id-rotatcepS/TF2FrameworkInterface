@@ -207,8 +207,19 @@ namespace TF2FrameworkInterface
 
         public void Dispose()
         {
-            TF2RCON?.Dispose();
-            TF2RCON = null;
+            try
+            {
+                TF2RCON?.Dispose();
+            }
+            catch
+            {
+                // not-connected RCON happens.
+                // Regardless, we don't care anymore, just trying to clean up.
+            }
+            finally
+            {
+                TF2RCON = null;
+            }
         }
 
         /// <summary>
