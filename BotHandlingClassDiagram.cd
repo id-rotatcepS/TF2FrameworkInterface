@@ -1,0 +1,179 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="TF2FrameworkInterface.Bot" Collapsed="true">
+    <Position X="4.5" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAABAAAAEAAQQAAAAAAAAAEAAAAAAAAAA=</HashCode>
+      <FileName>BotHandling.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Status" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="TF2FrameworkInterface.BotHandlingConfig" Collapsed="true">
+    <Position X="2.5" Y="3" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAgQAAAAAAAAAAAQAAIMAAiAACAAAAMABAAAAAAAAAA=</HashCode>
+      <FileName>BotHandling.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TF2FrameworkInterface.BotHandling" Collapsed="true">
+    <Position X="4" Y="4.5" Width="1.5" />
+    <NestedTypes>
+      <Delegate Name="TF2FrameworkInterface.BotHandling.GameLobbyEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>BotHandling.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>UgkDgEgAQgoCJASQZFACEwEAAsggIAAJEEAIgQALARg=</HashCode>
+      <FileName>BotHandling.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Banned" />
+      <Property Name="Config" />
+      <Property Name="Kicking" />
+      <Property Name="Lobby" />
+      <Property Name="Marking" />
+      <Property Name="Muted" />
+      <Property Name="ServerDetail" />
+    </ShowAsAssociation>
+    <ShowAsCollectionAssociation>
+      <Property Name="Bots" />
+      <Property Name="Players" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="TF2FrameworkInterface.MarkInteraction" Collapsed="true">
+    <Position X="1.5" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAEAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>BotHandling.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TF2FrameworkInterface.KickInteraction" Collapsed="true">
+    <Position X="1.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QkEAAApCAACABAAAAEEQACBACCABFAAIAAQICAAAoCI=</HashCode>
+      <FileName>BotHandling.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TF2FrameworkInterface.CommandLogOutput" Collapsed="true">
+    <Position X="7.25" Y="3.25" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>CAAAAAAAAAAAAAAAAAIIBgEAABBAAAIAAAAACAIAUAA=</HashCode>
+      <FileName>StatusCommandLogOutput.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TF2FrameworkInterface.StatusCommandLogOutput" Collapsed="true">
+    <Position X="7" Y="4" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAIAAAA=</HashCode>
+      <FileName>StatusCommandLogOutput.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="LogStatus" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="TF2FrameworkInterface.TFDebugLobbyCommandOutput" Collapsed="true">
+    <Position X="7" Y="4.75" Width="2.5" />
+    <NestedTypes>
+      <Delegate Name="TF2FrameworkInterface.TFDebugLobbyCommandOutput.LobbyEvent" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>TFDebugLobbyCommandOutput.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAIEAAAAAAAAAAAQAAIAJAFACBAAAAAAACCAAAIDAAA=</HashCode>
+      <FileName>TFDebugLobbyCommandOutput.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="TF2DebugLobbyStatus" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="TF2FrameworkInterface.TF2DebugLobby" Collapsed="true">
+    <Position X="7" Y="5.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAkCAAgAAAAAAAgAAAAAAUAAAAAAAAAAEAAAAAAAAAA=</HashCode>
+      <FileName>TFDebugLobbyCommandOutput.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TF2FrameworkInterface.TF2VoiceBanFile" Collapsed="true">
+    <Position X="4.5" Y="8.25" Width="1.5" />
+    <NestedTypes>
+      <Delegate Name="TF2FrameworkInterface.TF2VoiceBanFile.VoiceBanAdded" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>TF2VoiceBanFile.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+      <Delegate Name="TF2FrameworkInterface.TF2VoiceBanFile.VoiceBanRemoved" Collapsed="true">
+        <TypeIdentifier>
+          <NewMemberFileName>TF2VoiceBanFile.cs</NewMemberFileName>
+        </TypeIdentifier>
+      </Delegate>
+    </NestedTypes>
+    <TypeIdentifier>
+      <HashCode>AAAAgAAAAAIAACgEAgAIAAAAECgAAAAAAAAAAABAAAA=</HashCode>
+      <FileName>TF2VoiceBanFile.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TF2FrameworkInterface.TF2BDFiles" Collapsed="true">
+    <Position X="3.25" Y="6.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAABAgCAAAAAgIIAAAIEAAAAAAAAABAMAABAgAAEgAA=</HashCode>
+      <FileName>TF2BDFiles.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Field Name="files" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="TF2FrameworkInterface.TF2BD" Collapsed="true">
+    <Position X="1.25" Y="6.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAA=</HashCode>
+      <FileName>TF2BDFiles.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Field Name="players" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="TF2FrameworkInterface.TF2BDPlayer" Collapsed="true">
+    <Position X="1.25" Y="7.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAABEAAAAAAAAAAAAAAAAAAEAAAAgAEAAAAAAA=</HashCode>
+      <FileName>TF2BDFiles.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Field Name="last_seen" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="TF2FrameworkInterface.TF2BDLastSeen" Collapsed="true">
+    <Position X="1.25" Y="8.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>TF2BDFiles.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TF2FrameworkInterface.LobbyPlayer" Collapsed="true" BaseTypeListCollapsed="true">
+    <Position X="8.5" Y="7" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AJUIAAAgEABAABAAAAKAAg8GwAJAA0QAAAACAABAQCA=</HashCode>
+      <FileName>LobbyPlayer.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Field Name="status" />
+      <Field Name="lobbyInfo" />
+      <Property Name="StatusInfo" />
+    </ShowAsAssociation>
+    <Lollipop Position="0.2" Collapsed="true" />
+  </Class>
+  <Class Name="TF2FrameworkInterface.TF2Status">
+    <Position X="12.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgAAAAQIAAAQAABAEAAEQAAAAAAAAAAAQEAAACAAAA=</HashCode>
+      <FileName>TF2Status.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

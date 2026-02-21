@@ -103,11 +103,13 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TF2LogOutput.cs" />
     <Compile Include="TF2Sound.cs" />
+    <Compile Include="TF2Status.cs" />
     <Compile Include="TF2VoiceBanFile.cs" />
     <Compile Include="TFDebugLobbyCommandOutput.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <None Include="BotHandlingClassDiagram.cd" />
     <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
