@@ -90,8 +90,7 @@ Unhandled GameEvent in ClientModeShared::FireGameEvent - scorestats_accumulated_
 
             LineMatchers = new List<LineMatcher>()
             {
-                // needs tf2bd compatibility or prevention, and has no value right now
-                //new ChatMatcher(this),
+                new ChatMatcher(this),
 
                 new KilledMatcher(this),
                 new SuicidedMatcher(this),
@@ -211,6 +210,20 @@ Unhandled GameEvent in ClientModeShared::FireGameEvent - scorestats_accumulated_
         internal void NotifyMapNameChanged(string mapName)
         {
             OnMapNameChanged.Invoke(mapName);
+        }
+
+        /// <summary>
+        /// Called OnTextChat
+        /// </summary>
+        public delegate void TextChat(TF2FrameworkInterface.TextChat chat);
+        /// <summary>
+        /// Fires when a text chat line is detected (including DEAD, SPEC, (TEAM) etc).  
+        /// Works (still shows in log) even when Multiplayer : Advanced Options : Text Chat is unchecked.
+        /// </summary>
+        public event TextChat OnTextChat;
+        internal void NotifyTextChat(TF2FrameworkInterface.TextChat chat)
+        {
+            OnTextChat.Invoke(chat);
         }
 
         //public delegate void StatusEvent(StatusCommandLogOutput source);
@@ -366,22 +379,80 @@ Unhandled GameEvent in ClientModeShared::FireGameEvent - scorestats_accumulated_
 
 ‬﻿⁠﻿‌​‏‌⁠﻿﻿(TEAM) ‎‎‎⁠‌‏⁠‍⁠‏⁠El Muchacho‬‏‬‬‌‏⁠‎‍‏⁠ :  ‬‏‌‬‏‬⁠‍‍‌‬good job​‎‬​‬‎‎‬‬‍‏​‍‌‎⁠‏‌‎​‍‬
 ‬﻿⁠﻿‌​‏‌⁠﻿﻿(TEAM) ‎‎‎⁠‌‏⁠‍⁠‏⁠Maliniday (melon day?)‬‏‬‬‌‏⁠‎‍‏⁠ :  ‬‏‌‬‏‬⁠‍‍‌‬like, target the sentry gun​‎‬​‬‎‎‬‬‍‏​‍‌‎⁠‏‌‎​‍‬
-"‬﻿⁠﻿‌​‏‌⁠﻿﻿(TEAM) ‎‎‎⁠‌‏⁠‍⁠‏⁠%s1‬‏‬‬‌‏⁠‎‍‏⁠ :  ‬‏‌‬‏‬⁠‍‍‌‬%s2​‎‬​‬‎‎‬‬‍‏​‍‌‎⁠‏‌‎​‍‬"
+         */
+//"‬﻿⁠﻿‌​‏‌⁠﻿﻿(TEAM) ‎‎‎⁠‌‏⁠‍⁠‏⁠%s1‬‏‬‬‌‏⁠‎‍‏⁠ :  ‬‏‌‬‏‬⁠‍‍‌‬%s2​‎‬​‬‎‎‬‬‍‏​‍‌‎⁠‏‌‎​‍‬"
 
+        // normal chat:
+        /* 
+Name :  alsdkfj
+(TEAM) Name :  alsdfkj
+*DEAD*(TEAM) Name :  alsdkfj
+*DEAD* Name :  asdfsadf
          */
 
-        private static readonly Regex chatRegex = new Regex(@"^.*(\*(?<state>[A-Z]+)\* )?.*(?<name>" + PlayerNamePattern + @").*﻿‍​ :  .*(?<text>.+).*$");
+        //tf2bd compatibility - I think these are all the characters it uses, so just filter them out - TODO proper compatibility by reading the json config file for exact patterns to prevent thwarting.
+        //private static readonly string tf2bdPattern = @"[‬﻿⁠﻿‌​‏ ‎‎]*";
+        private static readonly string tf2bdchars = @"‎‏‌‌​⁠‬﻿";
+        private static readonly string tf2bdPattern = @"[" + tf2bdchars + @"]*";
+        // white space or tf2bd filler
+        private static readonly string spacer = @"[\s" + tf2bdchars + @"]*";
+        // instead of ".*" we do "[not-tf2bd]*"
+        private static readonly string dot = @"[^" + tf2bdchars + @"]";
+        // PlayerNamePattern but using "dot"
+        private static readonly string player = dot + "{1,32}";
 
+        //TODO https://regex101.com/ testing indicates this doesn't catch all of tf2bd correctly, but works fine with non-tf2bd
+        private static readonly Regex chatRegex = new Regex(@"^" + spacer + @"(?<state>\*[A-Z]+\*)?" + spacer + @"(?<target>\([A-Z]+\))?" + spacer + @"(?<name>" + player + @")" + tf2bdPattern + @" :  " + tf2bdPattern + @"(?<text>" + dot + @"+)" + spacer + @"$");
         public ChatMatcher(TF2LogOutput tF2LogOutput)
             : base(tF2LogOutput, chatRegex)
         {
 
         }
 
-        //public override void Handle(Match match, string line)
-        //{
-        //    //TODO
-        //}
+        public override void Handle(Match match, string line)
+        {
+            base.Handle(match, line);
+
+            string chatterstate = match.Groups["state"]?.Value;
+            string chatter = match.Groups["name"].Value;
+            string text = match.Groups["text"].Value;
+            string target = match.Groups["target"]?.Value;
+            string fullChat = match.Value;
+            TF2LogOutput.NotifyTextChat(new TextChat(fullChat, chatter, chatterstate, target, text));
+        }
+    }
+
+    public class TextChat
+    {
+        public TextChat(string fullChat, string chatter, string chatterstate, string target, string text)
+        {
+            PlainText = fullChat;
+            Chatter = chatter;
+            State = chatterstate;
+            Target = target;
+            Message = text;
+        }
+
+        /// <summary>
+        /// the entire plain text chat content e.g. "*DEAD* player :  ⁠﻿⁠﻿hi there"
+        /// </summary>
+        public string PlainText { get; }
+        /// <summary>
+        /// Username before the colon
+        /// </summary>
+        public string Chatter { get; }
+        /// <summary>
+        /// The stuff between asterisks, like *DEAD* or *SPEC*, or an empty string if none.
+        /// </summary>
+        public string State { get; }
+        /// <summary>
+        /// The stuff between parens, like (TEAM), or an empty string if none.
+        /// </summary>
+        public string Target { get; }
+        /// <summary>
+        /// typed text after the colon
+        /// </summary>
+        public string Message { get; }
     }
 
     public class KilledMatcher : LineMatcher
