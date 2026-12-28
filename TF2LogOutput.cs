@@ -244,7 +244,7 @@ Unhandled GameEvent in ClientModeShared::FireGameEvent - scorestats_accumulated_
         }
 
         private string LogFilePath
-            => Path.Combine(TF2Path, "tf", LogFileName);
+            => Path.Combine(TF2Path, TF2Instance.TFFolder, LogFileName);
 
         private void ReadLiveLogFileWithRetries()
         {

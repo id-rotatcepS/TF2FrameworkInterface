@@ -38,7 +38,7 @@ namespace TF2FrameworkInterface
         protected string LogFileContent { get; set; }
 
         protected string LogFilePath
-            => Path.Combine(TF2Path, "tf", LogFileName);
+            => Path.Combine(TF2Path, TF2Instance.TFFolder, LogFileName);
 
         //public delegate void StatusEvent(StatusCommandLogOutput source);
         //public event StatusEvent StatusUpdated;

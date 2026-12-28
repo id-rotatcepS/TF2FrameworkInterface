@@ -25,7 +25,7 @@ namespace TF2FrameworkInterface
         private string TF2Path;
         public TF2VoiceBanFile(string TF2Path)
         {
-            this.TF2Path = Path.Combine(Path.Combine(TF2Path, "tf"), FileName);
+            this.TF2Path = Path.Combine(Path.Combine(TF2Path, TF2Instance.TFFolder), FileName);
         }
 
         //private static byte SOH = ??;
