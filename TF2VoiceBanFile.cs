@@ -23,9 +23,9 @@ namespace TF2FrameworkInterface
         private static int HeaderLength = 4;
 
         private string TF2Path;
-        public TF2VoiceBanFile(string TF2Path)
+        public TF2VoiceBanFile(TF2Paths TF2Path)
         {
-            this.TF2Path = Path.Combine(Path.Combine(TF2Path, TF2Instance.TFFolder), FileName);
+            this.TF2Path = Path.Combine(TF2Path.TFFolderPath, FileName);
         }
 
         //private static byte SOH = ??;

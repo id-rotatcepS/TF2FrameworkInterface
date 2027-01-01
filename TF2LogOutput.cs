@@ -84,7 +84,7 @@ Unhandled GameEvent in ClientModeShared::FireGameEvent - scorestats_accumulated_
         /// Log is not initialized or read until <see cref="StartMonitor"/> gets called.
         /// </summary>
         /// <param name="tf2Path"></param>
-        public TF2LogOutput(string tf2Path)
+        public TF2LogOutput(TF2Paths tf2Path)
         {
             TF2Path = tf2Path;
 
@@ -126,7 +126,7 @@ Unhandled GameEvent in ClientModeShared::FireGameEvent - scorestats_accumulated_
             //TODO CleanUpOldLogFiles();
         }
 
-        private string TF2Path { get; }
+        private TF2Paths TF2Path { get; }
 
         /// <summary>
         /// The name of the log file to initialize TF2 to write and that this class will attempt to read.
@@ -244,7 +244,7 @@ Unhandled GameEvent in ClientModeShared::FireGameEvent - scorestats_accumulated_
         }
 
         private string LogFilePath
-            => Path.Combine(TF2Path, TF2Instance.TFFolder, LogFileName);
+            => Path.Combine(TF2Path.TFFolderPath, LogFileName);
 
         private void ReadLiveLogFileWithRetries()
         {

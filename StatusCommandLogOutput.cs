@@ -20,7 +20,7 @@ namespace TF2FrameworkInterface
     /// </summary>
     public class CommandLogOutput
     {
-        public CommandLogOutput(TF2Instance tf2, string tf2Path)
+        public CommandLogOutput(TF2Instance tf2, TF2Paths tf2Path)
         {
             TF2 = tf2;
             TF2Path = tf2Path;
@@ -38,7 +38,7 @@ namespace TF2FrameworkInterface
         protected string LogFileContent { get; set; }
 
         protected string LogFilePath
-            => Path.Combine(TF2Path, TF2Instance.TFFolder, LogFileName);
+            => Path.Combine(TF2Path.TFFolderPath, LogFileName);
 
         //public delegate void StatusEvent(StatusCommandLogOutput source);
         //public event StatusEvent StatusUpdated;
@@ -61,7 +61,7 @@ namespace TF2FrameworkInterface
         }
 
         private TF2Instance TF2 { get; }
-        private string TF2Path { get; }
+        private TF2Paths TF2Path { get; }
 
         public IEnumerable<string> GetNewLogResults()
         {
@@ -154,7 +154,7 @@ namespace TF2FrameworkInterface
     /// </summary>
     public class StatusCommandLogOutput : CommandLogOutput
     {
-        public StatusCommandLogOutput(TF2Instance tf2, string tf2Path)
+        public StatusCommandLogOutput(TF2Instance tf2, TF2Paths tf2Path)
             : base(tf2, tf2Path)
         {
             Command = "status";

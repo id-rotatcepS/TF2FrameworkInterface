@@ -20,9 +20,6 @@ namespace TF2FrameworkInterface
     {
         // tf2_bot_detector: "Invoking commands in the game is done via passing rcon commands to your client. "
 
-        public static string TFFolder = "tf";
-        //public static string TFFolder = "tf2classified"; // TODO TF2 Classified
-
         public static TF2Instance CreateCommunications(ushort rconPort, string rconPassword)
         {
             return new TF2Instance(rconPort, rconPassword);
@@ -34,10 +31,10 @@ namespace TF2FrameworkInterface
         /// Prepares and launches TF2 with Rcon settings.  
 		/// autoexec.cfg or user must still "exec TF2SpectatorRCON" <see cref="RconConfigFileBaseName"/>
         /// </summary>
-        /// <param name="path">TF2 path e.g. "C:\Program Files (x86)\Steam\steamapps\common\Team Fortress 2"</param>
+        /// <param name="path">TF2 path information e.g. "C:\Program Files (x86)\Steam\steamapps\common\Team Fortress 2"</param>
         /// <param name="rconPort">e.g. 42000 - the value TF2 Spectator will connect with</param>
         /// <param name="rconPassword">e.g. MyPassword123 - the value TF2 Spectator will connect with</param>
-        public static void LaunchTF2(string path, ushort rconPort, string rconPassword)
+        public static void LaunchTF2(TF2Paths path, ushort rconPort, string rconPassword)
         {
             // https://github.com/PazerOP/tf2_bot_detector/blob/master/tf2_bot_detector/SetupFlow/TF2CommandLinePage.cpp#L206
             /*
@@ -60,7 +57,7 @@ namespace TF2FrameworkInterface
 				" -conclearlog"
 				;
 			 */
-            string hl2Argument =
+            string exeArgument =
                 " dummy" + // Dummy option in case user has mismatched command line args in their steam config
                 " -game tf" +
                 " -steam -secure" +  // One or both of these is needed when launching the game directly
@@ -71,18 +68,14 @@ namespace TF2FrameworkInterface
                 " -conclearlog";
 
 
-            // exe changed from "hl2.exe" on April 18, 2024
-            string hl2 = Path.Combine(path, @"tf_win64.exe");// 32 bit: @"tf.exe"
-            // C:\Program Files (x86)\Steam\steamapps\common\Team Fortress 2
-            //string hl2 = Path.Combine(path, @"tf2classified_win64.exe"); // TODO TF2 Classified
-            // C:\Program Files (x86)\Steam\steamapps\common\Team Fortress 2 Classified
-            // ... and it stopped accepting "+" console commands/variable settings from the command line.
+            string exe = path.ExePath;
+            // April 2024 exe change apparently made it stop accepting "+" console commands/variable settings from the command line.
             bool commandLineConsoleCommandsSupported = false;
             if (commandLineConsoleCommandsSupported)
             {
                 // command line commands are in the form "+variable value"
                 foreach (string command in GetRconSetupCommands(rconPassword, rconPort))
-                    hl2Argument += " +" + command;
+                    exeArgument += " +" + command;
             }
             else
             {
@@ -107,8 +100,8 @@ namespace TF2FrameworkInterface
             {
                 tf2Launch.StartInfo = new ProcessStartInfo()
                 {
-                    FileName = hl2,
-                    Arguments = hl2Argument,
+                    FileName = exe,
+                    Arguments = exeArgument,
                     UseShellExecute = false,
                     RedirectStandardOutput = true,
                     WindowStyle = ProcessWindowStyle.Hidden,
@@ -161,13 +154,13 @@ namespace TF2FrameworkInterface
         /// </summary>
         public static readonly string RconConfigFileBaseName = "TF2SpectatorRCON";
 
-        public static void WriteRconConfigFile(string tfPath, ushort rconPort, string rconPassword)
+        public static void WriteRconConfigFile(TF2Paths tfPath, ushort rconPort, string rconPassword)
         {
-            if (string.IsNullOrWhiteSpace(tfPath))
+            if (string.IsNullOrWhiteSpace(tfPath?.CfgPath))
                 return;
 
             string configSuffix = ".cfg";
-            string configCommandsFilepath = Path.Combine(tfPath, TF2Instance.TFFolder, "cfg", RconConfigFileBaseName + configSuffix);
+            string configCommandsFilepath = Path.Combine(tfPath.CfgPath, RconConfigFileBaseName + configSuffix);
             using (StreamWriter writer = new StreamWriter(configCommandsFilepath, false))
             {
                 writer.WriteLine("// auto-generated commands to configure Rcon for the most recent settings of TF2 Spectator");

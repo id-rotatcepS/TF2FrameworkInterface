@@ -28,7 +28,7 @@ namespace TF2FrameworkInterface
     {
         // populated just before passing to BotHandling
         [JsonIgnore]
-        public string TF2Path;
+        public TF2Paths TF2Path;
 
         // populated just before passing to BotHandling
         [JsonIgnore]
